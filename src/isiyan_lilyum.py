@@ -15,7 +15,7 @@ FPS = 30
 VIDEO_FOLDER = "video"
 INTRO_SECONDS = 4.0
 LOOP_SECONDS = 11.0
-BACKGROUND = (4, 2, 3)
+BACKGROUND = (0, 0, 0)
 SEED = 11
 VIEW_WIDTH = 1.0
 
@@ -87,9 +87,9 @@ LINE_HEIGHT = 0.95
 BOLD = True
 CELL_FILL = 0.45
 SMOOTHING = 0.6
-BRIGHTNESS = 1.1
+BRIGHTNESS = 1.28
 CHAR_GAIN = 1.0
-EXPOSURE = 1.0
+EXPOSURE = 1.22
 WHITE_POINT = (520.0, 1800.0)
 NEON_SHARE = 0.45
 GLOW_RADII = (2, 7, 22)
@@ -710,7 +710,6 @@ class Painter:
         self.canvas.fill(BACKGROUND)
         self.canvas.blit(self._glow(emit), (0, 0))
         self.canvas.blit(self.mask, (0, 0), special_flags=pygame.BLEND_RGB_MAX)
-        self._draw_hud(bloom, min(glow, 1.0), int((char != self.blank).sum()))
         return self.canvas
 
     def _glow(self, emit: np.ndarray) -> pygame.Surface:
